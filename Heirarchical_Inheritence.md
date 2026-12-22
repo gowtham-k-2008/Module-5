@@ -31,6 +31,49 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def __init__(self, name, age):
+        self.name, self.age = name, age
 
+    def getName(self): return self.name
+    def getAge(self): return self.age
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id, self.department = employee_id, department
+
+    def getEmployeeDetails(self):
+        print(f"\nEmployee: {self.getName()}, Age: {self.getAge()}, ID: {self.employee_id}, Dept: {self.department}")
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id, self.disease = patient_id, disease
+
+    def getPatientDetails(self):
+        print(f"Patient: {self.getName()}, Age: {self.getAge()}, ID: {self.patient_id}, Disease: {self.disease}")
+
+# Input & Output
+emp = Employee(input("Emp Name: "), int(input("Emp Age: ")), input("Emp ID: "), input("Dept: "))
+pat = Patient(input("\nPat Name: "), int(input("Pat Age: ")), input("Pat ID: "), input("Disease: "))
+
+emp.getEmployeeDetails()
+pat.getPatientDetails()
+```
+## Sample Output
+##### Employee Name: Rahul
+##### Employee Age: 30
+##### Employee ID: E101
+##### Dept: IT
+
+##### Patient Name: Anita
+##### Patient Age: 45
+##### Patient ID: P202
+##### Disease: Fever
+
+##### Employee: Rahul, Age: 30, ID: E101, Dept: IT
+##### Patient: Anita, Age: 45, ID: P202, Disease: Fever
+## Result 
+Thus, Hierarchical Inheritance in Python using Details, Employee, and Patient classes was successfully implemented and verified.
